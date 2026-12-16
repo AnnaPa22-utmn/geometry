@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест по главе IX. Векторы</title>
+<link rel="stylesheet" href="menu.css">
+<style>
+/* Дополнительные стили теста (палитра та же, ≤256 цветов) */
+.variant-switch{display:flex; gap:8px; margin:12px 0}
+.variant-switch button{background:#F0F4F8; color:#003366; border:1px solid #336699; padding:6px 14px; border-radius:3px; font-size:14px; cursor:pointer}
+.variant-switch button.active{background:#003366; color:#FFFFFF}
+.test-q{border:1px solid #CCCCCC; border-radius:4px; padding:10px 12px; margin:14px 0; background:#FFFFFF}
+.test-q h4{margin:0 0 6px; font-size:15px; color:#003366}
+.test-q .variant{font-size:12px; color:#555555; margin-bottom:6px}
+.test-q label{display:block; padding:5px 8px; margin:4px 0; border:1px solid #CCCCCC; border-radius:3px; cursor:pointer}
+.test-q label:hover{background:#F0F4F8}
+.test-q input{margin-right:6px}
+.test-q figure{margin:8px 0; text-align:center}
+.test-q figure svg{max-width:100%; height:auto}
+.test-q figcaption{font-size:12px; color:#555555}
+.test-actions{display:flex; gap:8px; flex-wrap:wrap; margin:16px 0}
+.test-actions button{background:#336699; color:#FFFFFF; border:none; padding:8px 14px; border-radius:3px; font-size:14px; cursor:pointer}
+.test-actions button:hover{background:#003366}
+.test-actions button:disabled{background:#999999; cursor:not-allowed}
+#result{display:none; border:2px solid #003366; border-radius:4px; padding:12px 14px; margin-top:16px; background:#F0F4F8}
+#result h3{margin:0 0 8px}
+.score{font-size:20px; font-weight:bold; color:#003366}
+.review{font-size:13px; margin-top:8px}
+.review li{margin:6px 0; padding:6px 8px; border-left:4px solid #CCCCCC; background:#FFFFFF}
+.review li.ok{border-left-color:#006633; background:#E6F2EA}
+.review li.bad{border-left-color:#993333; background:#F8E6E6}
+.review .expl{display:block; color:#555555; font-size:12px; margin-top:3px}
+@media (max-width:640px){
+  .variant-switch{flex-direction:column}
+  .test-actions{flex-direction:column}
+  .test-actions button{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Геометрия. Электронный учебник</h1>
+  <div class="sub">Глава IX. Векторы — Тест</div>
+</header>
+
+<div class="layout">
+  <nav>
+    <h2>Меню</h2>
+    <ul>
+      <li><a href="index.html">Оглавление</a></li>
+      <li><a href="intro.html">Введение</a></li>
+      <li><a href="glava9.html">§ 1. Понятие вектора</a></li>
+      <li><a href="glava9_2.html">§ 2. Сложение и вычитание</a></li>
+      <li><a href="glava9_3.html">§ 3. Умножение на число</a></li>
+      <li><a href="glava9_4.html">Задачи повышенной трудности</a></li>
+      <li><a href="glava9_5.html">Вопросы для повторения</a></li>
+      <li><a href="test.html" class="active">Тест</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h2>Тест по главе IX. Векторы</h2>
+    <p>Выберите вариант, выполните 10 заданий. Во время прохождения теста правильность ответов не показывается. В конце нажмите «Показать результаты» — будут выведены итог, разбор и пояснения.</p>
+
+    <div class="variant-switch">
+      <button type="button" id="btnVar1" class="active" data-variant="1">Вариант 1</button>
+      <button type="button" id="btnVar2" data-variant="2">Вариант 2</button>
+    </div>
+
+    <!-- ВАРИАНТ 1 -->
+    <form id="variant1" class="test-form">
+      <div class="test-q" data-q="1" data-answer="b">
+        <h4>1. В трапеции ABCD укажите пару сонаправленных векторов:</h4>
+        <div class="variant">Проверяемый элемент: определение векторов</div>
+        <figure>
+          <svg width="240" height="150" viewBox="0 0 240 150" role="img" aria-label="Трапеция ABCD">
+            <polygon points="70,30 170,30 210,130 30,130" fill="none" stroke="#333" stroke-width="2"/>
+            <line x1="70" y1="30" x2="30" y2="130" stroke="#333" stroke-width="2"/>
+            <line x1="170" y1="30" x2="210" y2="130" stroke="#333" stroke-width="2"/>
+            <text x="62" y="24" font-size="13" fill="#333">B</text>
+            <text x="172" y="24" font-size="13" fill="#333">C</text>
+            <text x="20" y="146" font-size="13" fill="#333">A</text>
+            <text x="212" y="146" font-size="13" fill="#333">D</text>
+          </svg>
+          <figcaption>Рис. к заданию 1</figcaption>
+        </figure>
+        <label><input type="radio" name="v1q1" value="a"> AB и CD</label>
+        <label><input type="radio" name="v1q1" value="b"> CB и DA</label>
+        <label><input type="radio" name="v1q1" value="c"> DC и CD</label>
+        <label><input type="radio" name="v1q1" value="d"> BC и DA</label>
+        <div class="feedback" data-ok="Верно: CB и DA сонаправлены." data-bad="Ошибка. Проверьте направление и параллельность векторов."></div>
+      </div>
+
+      <div class="test-q" data-q="2" data-answer="a">
+        <h4>2. В квадрате ABCD укажите пару равных векторов:</h4>
+        <div class="variant">Проверяемый элемент: определение векторов</div>
+        <figure>
+          <svg width="200" height="150" viewBox="0 0 200 150" role="img" aria-label="Квадрат ABCD">
+            <rect x="35" y="20" width="120" height="110" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="27" y="16" font-size="13" fill="#333">A</text>
+            <text x="157" y="16" font-size="13" fill="#333">B</text>
+            <text x="157" y="146" font-size="13" fill="#333">C</text>
+            <text x="27" y="146" font-size="13" fill="#333">D</text>
+          </svg>
+          <figcaption>Рис. к заданию 2</figcaption>
+        </figure>
+        <label><input type="radio" name="v1q2" value="a"> AB и DC</label>
+        <label><input type="radio" name="v1q2" value="b"> AB и CD</label>
+        <label><input type="radio" name="v1q2" value="c"> DC и CB</label>
+        <label><input type="radio" name="v1q2" value="d"> BC и DA</label>
+        <div class="feedback" data-ok="Верно: AB и DC сонаправлены и равны по длине." data-bad="Ошибка. Равные векторы должны быть сонаправлены и иметь равные длины."></div>
+      </div>
+
+      <div class="test-q" data-q="3" data-answer="a">
+        <h4>3. Найдите модуль вектора AB:</h4>
+        <div class="variant">Проверяемый элемент: длина вектора</div>
+        <figure>
+          <svg width="200" height="150" viewBox="0 0 200 150" role="img" aria-label="Прямоугольный треугольник с катетами 3 и 4">
+            <line x1="40" y1="120" x2="160" y2="120" stroke="#333" stroke-width="2"/>
+            <line x1="160" y1="120" x2="160" y2="30" stroke="#333" stroke-width="2"/>
+            <line x1="40" y1="120" x2="160" y2="30" stroke="#D45C8F" stroke-width="3"/>
+            <polygon points="160,30 148,34 152,44" fill="#D45C8F"/>
+            <rect x="150" y="110" width="10" height="10" fill="none" stroke="#333" stroke-width="1"/>
+            <text x="95" y="138" font-size="12" fill="#333">3</text>
+            <text x="166" y="80" font-size="12" fill="#333">4</text>
+            <text x="28" y="136" font-size="13" fill="#333">A</text>
+            <text x="166" y="24" font-size="13" fill="#333">B</text>
+          </svg>
+          <figcaption>Рис. к заданию 3 (вариант 1)</figcaption>
+        </figure>
+        <label><input type="radio" name="v1q3" value="a"> 5</label>
+        <label><input type="radio" name="v1q3" value="b"> 7</label>
+        <label><input type="radio" name="v1q3" value="c"> 25</label>
+        <label><input type="radio" name="v1q3" value="d"> 10</label>
+        <div class="feedback" data-ok="Верно: |AB| = √(3² + 4²) = 5." data-bad="Ошибка. Модуль вектора находится по теореме Пифагора."></div>
+      </div>
+
+      <div class="test-q" data-q="4" data-answer="c">
+        <h4>4. В четырёхугольнике выразите вектор x через векторы a, b, c.</h4>
+        <div class="variant">Проверяемый элемент: сложение и вычитание векторов</div>
+        <label><input type="radio" name="v1q4" value="a"> a + b − c</label>
+        <label><input type="radio" name="v1q4" value="b"> c − a − b</label>
+        <label><input type="radio" name="v1q4" value="c"> −a + b + c</label>
+        <label><input type="radio" name="v1q4" value="d"> a − b − c</label>
+        <div class="feedback" data-ok="Верно: x = −a + b + c." data-bad="Ошибка. Проверьте направление векторов при обходе четырёхугольника."></div>
+      </div>
+
+      <div class="test-q" data-q="5" data-answer="a">
+        <h4>5. Пусть x = m + n, y = m − n. Выразите через m и n вектор 2x + ½y.</h4>
+        <div class="variant">Проверяемый элемент: умножение вектора на число</div>
+        <label><input type="radio" name="v1q5" value="a"> 2,5m + 1,5n</label>
+        <label><input type="radio" name="v1q5" value="b"> 2,5m − 1,5n</label>
+        <label><input type="radio" name="v1q5" value="c"> 1,5m + 2,5n</label>
+        <label><input type="radio" name="v1q5" value="d"> 1,5m − 2,5n</label>
+        <div class="feedback" data-ok="Верно: 2(m + n) + ½(m − n) = 2,5m + 1,5n." data-bad="Ошибка. Раскройте скобки и приведите подобные."></div>
+      </div>
+
+      <div class="test-q" data-q="6" data-answer="a">
+        <h4>6. Найдите координаты вектора m = 3a − 2b, если a{−2; 1} и b{−3; 2}.</h4>
+        <div class="variant">Проверяемый элемент: действия с координатами векторов</div>
+        <label><input type="radio" name="v1q6" value="a"> {0; −1}</label>
+        <label><input type="radio" name="v1q6" value="b"> {−12; −1}</label>
+        <label><input type="radio" name="v1q6" value="c"> {1; −1}</label>
+        <label><input type="radio" name="v1q6" value="d"> {−5; 4}</label>
+        <div class="feedback" data-ok="Верно: 3·(−2) − 2·(−3) = 0; 3·1 − 2·2 = −1." data-bad="Ошибка. Умножьте каждую координату на коэффициент и вычтите."></div>
+      </div>
+
+      <div class="test-q" data-q="7" data-answer="d">
+        <h4>7. Векторы a{1; 3} и b{m + 1; 6} коллинеарны. Найдите число m.</h4>
+        <div class="variant">Проверяемый элемент: простейшие задачи в координатах</div>
+        <label><input type="radio" name="v1q7" value="a"> 0</label>
+        <label><input type="radio" name="v1q7" value="b"> −1/2</label>
+        <label><input type="radio" name="v1q7" value="c"> 2</label>
+        <label><input type="radio" name="v1q7" value="d"> 1</label>
+        <div class="feedback" data-ok="Верно: 1/(m + 1) = 3/6 ⇒ m = 1." data-bad="Ошибка. Условие коллинеарности: x₁/y₁ = x₂/y₂."></div>
+      </div>
+
+      <div class="test-q" data-q="8" data-answer="c">
+        <h4>8. Найдите координаты точки B, если C — середина AB, A(−1; −2), C(3; 4).</h4>
+        <div class="variant">Проверяемый элемент: простейшие задачи в координатах</div>
+        <label><input type="radio" name="v1q8" value="a"> (4; 6)</label>
+        <label><input type="radio" name="v1q8" value="b"> (1; 1)</label>
+        <label><input type="radio" name="v1q8" value="c"> (7; 10)</label>
+        <label><input type="radio" name="v1q8" value="d"> (2; 2)</label>
+        <div class="feedback" data-ok="Верно: B = 2C − A = (7; 10)." data-bad="Ошибка. B = 2C − A."></div>
+      </div>
+
+      <div class="test-q" data-q="9" data-answer="c">
+        <h4>9. Найдите угол между векторами a{−3; −2} и b{5; −1}. Ответ дайте в градусах.</h4>
+        <div class="variant">Проверяемый элемент: скалярное произведение векторов</div>
+        <label><input type="radio" name="v1q9" value="a"> 120°</label>
+        <label><input type="radio" name="v1q9" value="b"> 30°</label>
+        <label><input type="radio" name="v1q9" value="c"> 135°</label>
+        <label><input type="radio" name="v1q9" value="d"> 45°</label>
+        <div class="feedback" data-ok="Верно: cos φ = −√2/2 ⇒ φ = 135°." data-bad="Ошибка. cos φ = (a·b)/(|a||b|)."></div>
+      </div>
+
+      <div class="test-q" data-q="10" data-answer="a">
+        <h4>10. В параллелограмме ABCD даны AB = a, AD = b, |a| = 3, |b| = 4, a·b = 6. Найдите длину диагонали AC.</h4>
+        <div class="variant">Проверяемый элемент: применение векторов к решению задач</div>
+        <label><input type="radio" name="v1q10" value="a"> √37</label>
+        <label><input type="radio" name="v1q10" value="b"> √13</label>
+        <label><input type="radio" name="v1q10" value="c"> 5</label>
+        <label><input type="radio" name="v1q10" value="d"> 7</label>
+        <div class="feedback" data-ok="Верно: |AC|² = 9 + 12 + 16 = 37." data-bad="Ошибка. AC = a + b; |a + b|² = |a|² + 2a·b + |b|²."></div>
+      </div>
+    </form>
+
+    <!-- ВАРИАНТ 2 -->
+    <form id="variant2" class="test-form" style="display:none">
+      <div class="test-q" data-q="1" data-answer="b">
+        <h4>1. В трапеции ABCD укажите пару противоположно направленных векторов:</h4>
+        <div class="variant">Проверяемый элемент: определение векторов</div>
+        <figure>
+          <svg width="240" height="150" viewBox="0 0 240 150" role="img" aria-label="Трапеция ABCD (вариант 2)">
+            <polygon points="70,30 170,30 210,130 30,130" fill="none" stroke="#333" stroke-width="2"/>
+            <line x1="70" y1="30" x2="30" y2="130" stroke="#333" stroke-width="2"/>
+            <line x1="170" y1="30" x2="210" y2="130" stroke="#333" stroke-width="2"/>
+            <text x="62" y="24" font-size="13" fill="#333">B</text>
+            <text x="172" y="24" font-size="13" fill="#333">C</text>
+            <text x="20" y="146" font-size="13" fill="#333">A</text>
+            <text x="212" y="146" font-size="13" fill="#333">D</text>
+          </svg>
+          <figcaption>Рис. к заданию 1 (вариант 2)</figcaption>
+        </figure>
+        <label><input type="radio" name="v2q1" value="a"> AB и CD</label>
+        <label><input type="radio" name="v2q1" value="b"> BC и DA</label>
+        <label><input type="radio" name="v2q1" value="c"> DC и CD</label>
+        <label><input type="radio" name="v2q1" value="d"> CB и DA</label>
+        <div class="feedback" data-ok="Верно: BC и DA лежат на параллельных прямых и направлены в разные стороны." data-bad="Ошибка. Противоположно направленные векторы коллинеарны и направлены в разные стороны."></div>
+      </div>
+
+      <div class="test-q" data-q="2" data-answer="a">
+        <h4>2. В квадрате ABCD укажите пару равных векторов:</h4>
+        <div class="variant">Проверяемый элемент: определение векторов</div>
+        <figure>
+          <svg width="200" height="150" viewBox="0 0 200 150" role="img" aria-label="Квадрат ABCD (вариант 2)">
+            <rect x="35" y="20" width="120" height="110" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="27" y="16" font-size="13" fill="#333">A</text>
+            <text x="157" y="16" font-size="13" fill="#333">B</text>
+            <text x="157" y="146" font-size="13" fill="#333">C</text>
+            <text x="27" y="146" font-size="13" fill="#333">D</text>
+          </svg>
+          <figcaption>Рис. к заданию 2 (вариант 2)</figcaption>
+        </figure>
+        <label><input type="radio" name="v2q2" value="a"> BC и AD</label>
+        <label><input type="radio" name="v2q2" value="b"> AB и BC</label>
+        <label><input type="radio" name="v2q2" value="c"> CD и BC</label>
+        <label><input type="radio" name="v2q2" value="d"> DA и BC</label>
+        <div class="feedback" data-ok="Верно: BC и AD сонаправлены и равны по длине." data-bad="Ошибка. Равные векторы должны быть сонаправлены и иметь равные длины."></div>
+      </div>
+
+      <div class="test-q" data-q="3" data-answer="c">
+        <h4>3. Найдите модуль вектора CD:</h4>
+        <div class="variant">Проверяемый элемент: длина вектора</div>
+        <figure>
+          <svg width="200" height="150" viewBox="0 0 200 150" role="img" aria-label="Прямоугольный треугольник с катетами 6 и 8">
+            <line x1="40" y1="120" x2="160" y2="120" stroke="#333" stroke-width="2"/>
+            <line x1="160" y1="120" x2="160" y2="30" stroke="#333" stroke-width="2"/>
+            <line x1="40" y1="120" x2="160" y2="30" stroke="#D45C8F" stroke-width="3"/>
+            <polygon points="160,30 148,34 152,44" fill="#D45C8F"/>
+            <rect x="150" y="110" width="10" height="10" fill="none" stroke="#333" stroke-width="1"/>
+            <text x="95" y="138" font-size="12" fill="#333">6</text>
+            <text x="166" y="80" font-size="12" fill="#333">8</text>
+            <text x="28" y="136" font-size="13" fill="#333">C</text>
+            <text x="166" y="24" font-size="13" fill="#333">D</text>
+          </svg>
+          <figcaption>Рис. к заданию 3 (вариант 2)</figcaption>
+        </figure>
+        <label><input type="radio" name="v2q3" value="a"> 14</label>
+        <label><input type="radio" name="v2q3" value="b"> 25</label>
+        <label><input type="radio" name="v2q3" value="c"> 10</label>
+        <label><input type="radio" name="v2q3" value="d"> 8</label>
+        <div class="feedback" data-ok="Верно: |CD| = √(6² + 8²) = 10." data-bad="Ошибка. Модуль вектора находится по теореме Пифагора: √(36 + 64) = 10."></div>
+      </div>
+
+      <div class="test-q" data-q="4" data-answer="b">
+        <h4>4. В четырёхугольнике выразите вектор x через векторы a, b, c (вариант 2).</h4>
+        <div class="variant">Проверяемый элемент: сложение и вычитание векторов</div>
+        <label><input type="radio" name="v2q4" value="a"> a − b − c</label>
+        <label><input type="radio" name="v2q4" value="b"> a − b + c</label>
+        <label><input type="radio" name="v2q4" value="c"> a + b − c</label>
+        <label><input type="radio" name="v2q4" value="d"> −a + b − c</label>
+        <div class="feedback" data-ok="Верно: x = a − b + c." data-bad="Ошибка. Проверьте направление векторов при обходе четырёхугольника."></div>
+      </div>
+
+      <div class="test-q" data-q="5" data-answer="d">
+        <h4>5. Пусть x = m − n, y = m + n. Выразите через m и n вектор 2x − ½y.</h4>
+        <div class="variant">Проверяемый элемент: умножение вектора на число</div>
+        <label><input type="radio" name="v2q5" value="a"> 2,5m + 1,5n</label>
+        <label><input type="radio" name="v2q5" value="b"> −1,5m − 2,5n</label>
+        <label><input type="radio" name="v2q5" value="c"> 2,5m − 1,5n</label>
+        <label><input type="radio" name="v2q5" value="d"> 1,5m − 2,5n</label>
+        <div class="feedback" data-ok="Верно: 2(m − n) − ½(m + n) = 1,5m − 2,5n." data-bad="Ошибка. Раскройте скобки: 2m − 2n − 0,5m − 0,5n = 1,5m − 2,5n."></div>
+      </div>
+
+      <div class="test-q" data-q="6" data-answer="b">
+        <h4>6. Найдите координаты вектора m = 2a + 3b, если a{−4; 3} и b{2; −1}.</h4>
+        <div class="variant">Проверяемый элемент: действия с координатами векторов</div>
+        <label><input type="radio" name="v2q6" value="a"> {−8; 7}</label>
+        <label><input type="radio" name="v2q6" value="b"> {−2; 3}</label>
+        <label><input type="radio" name="v2q6" value="c"> {−2; 2}</label>
+        <label><input type="radio" name="v2q6" value="d"> {3; −2}</label>
+        <div class="feedback" data-ok="Верно: 2·(−4) + 3·2 = −2; 2·3 + 3·(−1) = 3." data-bad="Ошибка. Умножьте каждую координату на коэффициент и сложите."></div>
+      </div>
+
+      <div class="test-q" data-q="7" data-answer="b">
+        <h4>7. Векторы a{2; 4} и b{m − 1; 8} коллинеарны. Найдите число m.</h4>
+        <div class="variant">Проверяемый элемент: простейшие задачи в координатах</div>
+        <label><input type="radio" name="v2q7" value="a"> 3</label>
+        <label><input type="radio" name="v2q7" value="b"> 5</label>
+        <label><input type="radio" name="v2q7" value="c"> 4</label>
+        <label><input type="radio" name="v2q7" value="d"> 17</label>
+        <div class="feedback" data-ok="Верно: 2/(m − 1) = 4/8 ⇒ m − 1 = 4 ⇒ m = 5." data-bad="Ошибка. Условие коллинеарности: x₁/y₁ = x₂/y₂."></div>
+      </div>
+
+      <div class="test-q" data-q="8" data-answer="d">
+        <h4>8. Найдите координаты точки B, если C — середина AB, A(−3; −1), C(2; 5).</h4>
+        <div class="variant">Проверяемый элемент: простейшие задачи в координатах</div>
+        <label><input type="radio" name="v2q8" value="a"> (2; 2)</label>
+        <label><input type="radio" name="v2q8" value="b"> (−1; 4)</label>
+        <label><input type="radio" name="v2q8" value="c"> (5; 6)</label>
+        <label><input type="radio" name="v2q8" value="d"> (7; 11)</label>
+        <div class="feedback" data-ok="Верно: B = 2C − A = (4 + 3; 10 + 1) = (7; 11)." data-bad="Ошибка. B = 2C − A."></div>
+      </div>
+
+      <div class="test-q" data-q="9" data-answer="a">
+        <h4>9. Найдите угол между векторами a{1; 2} и b{3; 1}. Ответ дайте в градусах.</h4>
+        <div class="variant">Проверяемый элемент: скалярное произведение векторов</div>
+        <label><input type="radio" name="v2q9" value="a"> 45°</label>
+        <label><input type="radio" name="v2q9" value="b"> 135°</label>
+        <label><input type="radio" name="v2q9" value="c"> 60°</label>
+        <label><input type="radio" name="v2q9" value="d"> 150°</label>
+        <div class="feedback" data-ok="Верно: cos φ = (3 + 2)/(√5·√10) = √2/2 ⇒ φ = 45°." data-bad="Ошибка. cos φ = (a·b)/(|a||b|)."></div>
+      </div>
+
+      <div class="test-q" data-q="10" data-answer="d">
+        <h4>10. В параллелограмме ABCD даны AB = a, AD = b, |a| = 3, |b| = 5, a·b = 8. Найдите длину диагонали BD.</h4>
+        <div class="variant">Проверяемый элемент: применение векторов к решению задач</div>
+        <label><input type="radio" name="v2q10" value="a"> √50</label>
+        <label><input type="radio" name="v2q10" value="b"> √34</label>
+        <label><input type="radio" name="v2q10" value="c"> 2</label>
+        <label><input type="radio" name="v2q10" value="d"> 3√2</label>
+        <div class="feedback" data-ok="Верно: BD = b − a, |BD|² = 9 − 16 + 25 = 18 ⇒ |BD| = 3√2." data-bad="Ошибка. BD = b − a; |b − a|² = |a|² − 2a·b + |b|²."></div>
+      </div>
+    </form>
+
+    <div class="test-actions">
+      <button type="button" id="showResult">Показать результаты</button>
+      <button type="button" id="resetTest">Пройти заново</button>
+    </div>
+
+    <div id="result">
+      <h3>Результаты теста</h3>
+      <p class="score" id="scoreText"></p>
+      <p id="scorePercent"></p>
+      <div class="review" id="review"></div>
+    </div>
+  </main>
+</div>
+
+<footer>© 2026. Электронный учебник по геометрии.</footer>
+
+<script>
+(function(){
+  var forms = {
+    '1': document.getElementById('variant1'),
+    '2': document.getElementById('variant2')
+  };
+  var currentVariant = '1';
+
+  function getQuestions(variant){
+    return Array.prototype.slice.call(forms[variant].querySelectorAll('.test-q'));
+  }
+
+  // Во время прохождения никакой обратной связи нет:
+  // правильность определяется только в момент показа результатов.
+
+  // Переключение вариантов
+  document.getElementById('btnVar1').addEventListener('click', function(){
+    currentVariant = '1';
+    forms['1'].style.display = 'block';
+    forms['2'].style.display = 'none';
+    this.classList.add('active');
+    document.getElementById('btnVar2').classList.remove('active');
+    document.getElementById('result').style.display = 'none';
+  });
+  document.getElementById('btnVar2').addEventListener('click', function(){
+    currentVariant = '2';
+    forms['1'].style.display = 'none';
+    forms['2'].style.display = 'block';
+    this.classList.add('active');
+    document.getElementById('btnVar1').classList.remove('active');
+    document.getElementById('result').style.display = 'none';
+  });
+
+  // Показ итогов с разбором
+  document.getElementById('showResult').addEventListener('click', function(){
+    var questions = getQuestions(currentVariant);
+    var total = questions.length;
+    var right = 0;
+    var review = [];
+
+    questions.forEach(function(q, i){
+      var correct = q.getAttribute('data-answer');
+      var checked = q.querySelector('input[type=radio]:checked');
+      var user = checked ? checked.value : null;
+      var ok = user === correct;
+      if(ok) right++;
+
+      // Текст выбранного и правильного ответов
+      var labels = Array.prototype.slice.call(q.querySelectorAll('label'));
+      var userText = '—';
+      var correctText = '—';
+      labels.forEach(function(l){
+        var inp = l.querySelector('input');
+        if(inp.value === user) userText = l.textContent.trim();
+        if(inp.value === correct) correctText = l.textContent.trim();
+      });
+
+      var fb = q.querySelector('.feedback');
+      var expl = fb ? (ok ? fb.getAttribute('data-ok') : fb.getAttribute('data-bad')) : '';
+
+      review.push(
+        '<li class="' + (ok ? 'ok' : 'bad') + '">' +
+        '<strong>' + (i + 1) + '. ' + (ok ? '✔ верно' : '✘ неверно') + '</strong>' +
+        (user === null ? ' (ответ не выбран)' : '') +
+        '<span class="expl">Ваш ответ: ' + userText + '. Правильный ответ: ' + correctText + '.' +
+        (expl ? ' ' + expl : '') + '</span>' +
+        '</li>'
+      );
+    });
+
+    var percent = Math.round(right / total * 100);
+    document.getElementById('scoreText').textContent =
+      'Вариант ' + currentVariant + ': правильных ответов ' + right + ' из ' + total;
+    document.getElementById('scorePercent').textContent = 'Результат: ' + percent + '%';
+    document.getElementById('review').innerHTML = '<strong>Разбор:</strong><ul>' + review.join('') + '</ul>';
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result').scrollIntoView({behavior:'smooth'});
+  });
+
+  // Сброс текущего варианта
+  document.getElementById('resetTest').addEventListener('click', function(){
+    forms[currentVariant].reset();
+    document.getElementById('result').style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>

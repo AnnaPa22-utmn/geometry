@@ -1,0 +1,79 @@
+/* Палитра ограничена 256 цветами (используются только web-safe оттенки) */
+:root{
+  --bg:#FFFFFF; --text:#000000; --accent:#003366; --accent2:#336699;
+  --line:#CCCCCC; --soft:#F0F4F8; --warn:#663300;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Verdana,Arial,Helvetica,sans-serif;
+  font-size:15px; line-height:1.5;
+  color:var(--text); background:var(--bg);
+}
+/* Шапка */
+header{
+  background:var(--accent); color:#FFFFFF;
+  padding:8px 12px;
+}
+header h1{font-size:18px; margin:0}
+header .sub{font-size:12px; color:#CCDDEE}
+/* Каркас: меню + контент */
+.layout{display:flex; flex-wrap:wrap; max-width:1000px; margin:0 auto}
+nav{
+  flex:0 0 200px; background:var(--soft);
+  border-right:1px solid var(--line);
+  padding:10px;
+}
+nav h2{font-size:14px; margin:0 0 6px; color:var(--accent)}
+nav ul{list-style:none; margin:0; padding:0}
+nav li{margin:4px 0}
+nav a{
+  display:block; padding:4px 6px; color:var(--accent2);
+  text-decoration:none; border-radius:3px;
+}
+nav a:hover,nav a:focus{background:#DDE6EE; color:var(--accent)}
+nav a.active{background:var(--accent); color:#FFFFFF}
+main{flex:1 1 320px; padding:12px 16px; min-width:0}
+/* Заголовки и текст */
+h2{font-size:20px; color:var(--accent); border-bottom:2px solid var(--accent2); padding-bottom:4px}
+h3{font-size:17px; color:var(--accent)}
+h4{font-size:15px; color:var(--warn)}
+p{margin:8px 0}
+.term{background:#FFF8E1; border-left:4px solid #CC9900; padding:8px 10px; margin:10px 0}
+.formula{font-family:"Times New Roman",serif; font-style:italic}
+/* Таблицы */
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:14px}
+caption{font-weight:bold; text-align:left; padding:4px 0; color:var(--accent)}
+th,td{border:1px solid var(--line); padding:6px 8px; text-align:left}
+th{background:var(--soft)}
+/* Изображения и видео */
+figure{margin:12px 0; text-align:center}
+figure svg{max-width:100%; height:auto}
+figcaption{font-size:12px; color:#444444; margin-top:4px}
+video{max-width:100%; height:auto; border:1px solid var(--line)}
+/* Навигация по страницам */
+.pager{display:flex; justify-content:space-between; gap:8px; margin-top:20px; border-top:1px solid var(--line); padding-top:10px}
+.pager a{
+  background:var(--accent2); color:#FFFFFF; text-decoration:none;
+  padding:6px 10px; border-radius:3px; font-size:14px;
+}
+.pager a:hover{background:var(--accent)}
+/* Подвал */
+footer{
+  max-width:1000px; margin:0 auto; padding:8px 12px;
+  font-size:12px; color:#555555; border-top:1px solid var(--line);
+}
+/* Адаптация под малые разрешения: 640×480 и 800×600 */
+@media (max-width:800px){
+  nav{flex:1 1 100%; border-right:none; border-bottom:1px solid var(--line)}
+  nav ul{display:flex; flex-wrap:wrap; gap:4px}
+  nav a{padding:3px 6px; font-size:13px}
+  main{padding:10px}
+  body{font-size:14px}
+}
+@media (max-width:640px){
+  header h1{font-size:16px}
+  h2{font-size:18px}
+  .pager{flex-direction:column}
+  .pager a{text-align:center}
+}
